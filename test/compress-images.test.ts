@@ -806,7 +806,6 @@ describe('compressImages', () => {
 				await target.close()
 			}
 		},
-		30_000,
 	)
 
 	it('should keep the pixels of images on pages sized in CSS, whose printed size is unknown', async () => {
