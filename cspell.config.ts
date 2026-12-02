@@ -4,8 +4,8 @@ export default cspellConfig({
 	words: [
 		'Annot',
 		'Annots',
-		'Dests',
 		'destpageposfrom',
+		'Dests',
 		'downsamples',
 		'Emscripten',
 		'endobj',
