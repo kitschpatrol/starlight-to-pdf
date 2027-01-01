@@ -6,7 +6,7 @@ import { runQpdf } from '../src/lib/qpdf'
  */
 export type PdfValue =
 	| boolean
-	// eslint-disable-next-line ts/no-restricted-types -- JSON has null, as PDF does
+	// eslint-disable-next-line unicorn/no-null -- JSON has null, as PDF does
 	| null
 	| number
 	| PdfValue[]

@@ -58,7 +58,7 @@ Stylistic and functional changes include:
 ### Dependencies
 
 - [Node.js](https://nodejs.org/) 24.16.0 or newer (specifically `^24.16.0 || >=26.3.0`)
-- [puppeteer](https://www.npmjs.com/package/puppeteer) `^25.3.0` _(peer dependency)_
+- [puppeteer](https://www.npmjs.com/package/puppeteer) `^25.3.0 || ^26.0.0` _(peer dependency)_
 - [puppeteer-autoscroll-down](https://www.npmjs.com/package/puppeteer-autoscroll-down) `^2.0.1` _(peer dependency)_
 
 <!-- /dependencies -->
@@ -325,7 +325,7 @@ Thanks to [Zach Hall](https://github.com/zshall) for the `--browser-no-sandbox` 
 
 Please open an issue to discuss changes before submitting a pull request. Unsolicited PRs are unlikely to be merged.
 
-This repository uses [ksc](https://github.com/kitschpatrol/shared-config) to handle linting and formatting with the usual tools, plus [mdat](https://github.com/kitschpatrol/mdat) for readme placeholder expansion, and [chagent](https://github.com/kitschpatrol/chagent) to maintain the [changelog](changelog.md).
+This repository uses [ksc](https://github.com/kitschpatrol/shared-config) to handle linting and formatting with the usual tools, plus [mdat](https://github.com/kitschpatrol/mdat) for readme placeholder expansion, [chagent](https://github.com/kitschpatrol/chagent) to maintain the [changelog](changelog.md), and [brewpub](https://github.com/kitschpatrol/brewpub) to publish the Homebrew formula.
 
 <!-- /contributing -->
 

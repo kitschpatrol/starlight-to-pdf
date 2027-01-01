@@ -7,7 +7,6 @@ export default cspellConfig({
 		'destpageposfrom',
 		'Dests',
 		'downsamples',
-		'Emscripten',
 		'endobj',
 		'Flate',
 		'IDAT',
