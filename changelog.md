@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
 
+## [2.0.0-beta.7] - 2027-01-01
+
+### Added
+
+- Support Puppeteer 26 alongside Puppeteer 25 by widening the `puppeteer` peer dependency range to `^25.3.0 || ^26.0.0`.
+
+### Changed
+
+- Write piped or redirected CLI logs as plain text, without ANSI color codes or hard line wraps. Honor `NO_COLOR` and `FORCE_COLOR` consistently in terminal logs.
+- Widen the types accepted by `setLogger` to allow stream-like loggers whose `write()` method returns any type.
+
+### Documentation
+
+- Update the README’s dependency list to include Puppeteer 26.
+- Document the use of `brewpub` to publish the Homebrew formula in the README’s contributing section.
+
+### Maintenance
+
+- Set Vitest’s default test timeout to 30 seconds across the suite to accommodate slower Chrome runs in CI.
+- Update the runtime dependencies `lognow` to `^0.9.1` and `yargs` to `^18.2.1`.
+- Update pnpm to 12.31.0 and refresh Puppeteer, Vitest, `tsdown`, shared lint configuration, and documentation and release tooling. Adapt the tests to the updated lint rules ([#3](https://github.com/kitschpatrol/starlight-to-pdf/pull/3), [#4](https://github.com/kitschpatrol/starlight-to-pdf/pull/4)).
+- Remove expired pnpm release-age exemptions and the unused `unrs-resolver` build approval, allow pnpm to link `tsdown`’s bundled skills, and migrate the ESLint 10 peer exception to a `:peer` override.
+- Update the pinned GitHub Actions for CI, releases, repository metadata, and dependency updates. Use `git merge-base --is-ancestor` to verify that release tags belong to the default branch.
+- Update the fork’s copyright notice through 2027 and remove an unused spelling dictionary entry.
+
 ## [2.0.0-beta.6] - 2026-11-20
 
 ### Added
@@ -173,3 +198,4 @@ Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschp
 [2.0.0-beta.4]: https://github.com/kitschpatrol/starlight-to-pdf/compare/v2.0.0-beta.3...v2.0.0-beta.4
 [2.0.0-beta.5]: https://github.com/kitschpatrol/starlight-to-pdf/compare/v2.0.0-beta.4...v2.0.0-beta.5
 [2.0.0-beta.6]: https://github.com/kitschpatrol/starlight-to-pdf/compare/v2.0.0-beta.5...v2.0.0-beta.6
+[2.0.0-beta.7]: https://github.com/kitschpatrol/starlight-to-pdf/compare/v2.0.0-beta.6...v2.0.0-beta.7
