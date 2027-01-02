@@ -1,4 +1,4 @@
-import type { Browser, Page } from 'puppeteer'
+import type { Browser } from 'puppeteer'
 import puppeteer from 'puppeteer'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import getAllContent, { mergeStylesheets } from '../src/lib/get-all-content'
@@ -53,7 +53,7 @@ describe('getAllContent', () => {
 	})
 
 	async function parseFixturePage(content: string) {
-		const page: Page = await browser.newPage()
+		const page = await browser.newPage()
 		await page.setRequestInterception(true)
 		page.on('request', (request) => {
 			void request.respond(

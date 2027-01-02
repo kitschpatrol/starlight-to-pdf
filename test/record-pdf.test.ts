@@ -1,4 +1,4 @@
-import type { Browser, Page } from 'puppeteer'
+import type { Browser } from 'puppeteer'
 import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -10,6 +10,9 @@ import { resolveOptions } from '../src/lib/options'
 import recordPdf from '../src/lib/record-pdf'
 import { resolveLinkDestinations } from '../src/lib/resolve-link-destinations'
 import { readPdf } from './pdf'
+
+/** The control character that starts each ANSI color code in console output. */
+const ESCAPE = '\u{1B}'
 
 const REFERENCE_REGEX = /^\d+ 0 R$/v
 
@@ -39,7 +42,7 @@ afterAll(async () => {
 
 /** Records a page that Chrome prints as the PDF and returns the saved file. */
 async function record(pdf: Uint8Array, filename: string): Promise<Uint8Array> {
-	const page: Page = await browser.newPage()
+	const page = await browser.newPage()
 	vi.spyOn(page, 'pdf').mockResolvedValue(pdf)
 	const options = resolveOptions({ filename, path: directory, url: 'https://docs.example' })
 	return readFile(await recordPdf({ hostname: 'docs.example', options, page }))
@@ -94,7 +97,7 @@ describe('recordPdf', () => {
 			// Without the colors and line breaks of the console output
 			const warning = warnings
 				.join(' ')
-				.replaceAll('\u{1B}', '')
+				.replaceAll(ESCAPE, '')
 				.replaceAll(/\[\d+m/gv, '')
 				.replaceAll(/\s+/gv, ' ')
 			expect(warning).toContain("Couldn't compress the PDF file")
